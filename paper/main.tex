@@ -17,22 +17,21 @@ Pasadena, CA 91125, USA\\
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove that four finite random variables with rational probabilities
-can violate the Ingleton inequality by more than one ninth of their
-joint entropy. The first variable is a uniformly random point in a
-finite vector space. Independently of this point, we draw a pair
-of random offsets. Adding the first offset, the second offset, or
-their sum to the starting point gives the other three variables.
-Together the four points form a parallelogram. The starting
-point contributes to the joint entropy but cancels from the
-violation. We reduce this cost using two linear maps on
-independent copies of a pair of offsets. The first map supplies the
-information on which we condition. The second maps the offsets into
-a smaller space while retaining nearly all the remaining entropy of
-their difference. We give a sufficient condition on the input pair
-and verify it by integer arithmetic for a distribution on 23 points.
-The proof, including the existence of a single finite law, is
-formalized in Lean~4.
+When can nonlinear network codes outperform linear ones?
+Ingleton's inequality offers a way to study this central question
+in network information theory. Linear combinations of independent
+uniform messages over a finite field always satisfy the inequality,
+but four general random variables can violate it. How large can
+that violation be? We prove that it can exceed one ninth of the
+variables' joint entropy. Earlier bounds fell below one tenth. Boston and Nan obtained
+a normalized violation of approximately $0.09250$, Riis proved
+a lower bound of $0.09738$, and an archived preview by Mergen
+reported $0.098128\ldots$. We raise the lower bound to
+$1/9=0.111111\ldots$ by using compression to remove randomness
+that increases the joint entropy without contributing to the
+violation. The proof, formalized in Lean~4, establishes that
+a finite distribution with rational probabilities strictly exceeds
+the one-ninth threshold.
 \end{abstract}
 
 \section{Introduction}
