@@ -3,34 +3,40 @@
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
 \newcommand{\F}{\mathbb{F}_{11}}
 \newcommand{\V}{\mathcal{V}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\cost}{\mathcal{C}}
 \title{A Normalized Ingleton Violation Above One Ninth}
-\author{}
+\author{\IEEEauthorblockN{Barron Han and Babak Hassibi}
+\IEEEauthorblockA{Department of Electrical Engineering, California Institute of Technology\\
+Pasadena, CA 91125, USA\\
+\texttt{bshan@caltech.edu}, \texttt{hassibi@caltech.edu}}}
 \begin{document}
 \maketitle
 \begin{abstract}
 We prove that four finite random variables with rational probabilities
 can violate the Ingleton inequality by more than one ninth of their
-joint entropy. We place the variables at the vertices of a randomly
-translated parallelogram over a finite field. Its two diagonals contribute
-to the violation with opposite signs. Starting from a distribution on
-23 pairs of field elements, we apply two linear maps to independent
-copies. Conditioning on the first map allows the second to retain nearly
-all the remaining entropy of one diagonal while reducing the entropy
-cost of the sides and the other diagonal. The existence proof, including
-the passage to a single finite distribution, is formalized in Lean~4.
+joint entropy. The variables are the vertices of a randomly translated
+parallelogram. Translation cancels from the violation but increases
+the joint entropy. We reduce this cost using two linear maps on
+independent copies of a pair of offsets. The first map supplies the
+information on which we condition. The second maps the offsets into
+a smaller space while retaining nearly all the remaining entropy of
+their difference. We give a sufficient condition on the input pair
+and verify it by integer arithmetic for a distribution on 23 points.
+The proof, including the existence of a single finite law, is
+formalized in Lean~4.
 \end{abstract}
 
 \section{Introduction}
 Ingleton's inequality constrains the ranks of sums of four vector
 subspaces~\cite{ingleton}. It therefore holds for the entropies of
 four linear images of a uniform vector over a finite field. General
-random variables can violate it. How large can the violation be relative
-to the information carried by the four variables together?
+random variables can violate it. How large can the violation be
+relative to the information carried by the four variables together?
 
 For finite random variables define
 \begin{align}
@@ -38,52 +44,53 @@ For finite random variables define
     &\hspace{1.45em}{}-I(C;D),\label{eq:v}\\
 M & = \sup_{H(ABCD)>0}\frac{\V}{H(ABCD)}. \label{eq:m}
 \end{align}
-We write juxtaposition for a tuple and use natural logarithms. We
-take violations to be positive, following Boston and Nan~\cite{bn}.
-The Ingleton score in~\cite{dfz} has the opposite sign. The same
-supremum results if one allows limits of scaled entropy vectors,
-since the ratio is homogeneous and continuous at positive joint entropy.
+We write juxtaposition for a tuple and use natural logarithms.
+We take violations to be positive, following Boston and Nan~\cite{bn}.
+The score in~\cite{dfz} has the opposite sign. The same supremum
+results if one allows limits of scaled entropy vectors, since the
+ratio is homogeneous and continuous at positive joint entropy.
 
 \begin{theorem}\label{thm}
 There exist finite $A,B,C,D$ with rational joint probabilities such
 that $9\V>H(ABCD)>0$. In particular, $M>1/9$.
 \end{theorem}
 
-The four-atom example that motivated the conjecture of Dougherty,
-Freiling, and Zeger~\cite{dfz} gives a violation of about $0.089373$.
-Mat\'u\v{s} and Csirmaz~\cite{mc} disproved the conjecture using
-convolution of entropy vectors, reaching approximately $0.09243$.
+The four-atom construction that motivated the conjecture of
+Dougherty, Freiling, and Zeger~\cite{dfz} gives a normalized
+violation of about $0.089373$. Mat\'u\v{s} and Csirmaz~\cite{mc}
+disproved the conjecture, reaching approximately $0.09243$.
 Boston and Nan~\cite{bn} obtained $0.0925000777$. Other approaches
 include finite groups~\cite{mao}, numerical optimization of
-distributions~\cite{alam,zhang}, and the study of extensions of
-a fixed pair of variables~\cite{cc}.
+distributions~\cite{alam,zhang}, and extensions of a fixed pair
+of variables~\cite{cc}. On the converse side, non-Shannon
+inequalities and the copy lemma~\cite{zy,dfz,cs,gr} give upper
+bounds on $M$. Chang~\cite{chang} improved the bound $3/19$
+of~\cite{dfz} to $19/124$.
 
-The closest constructions use a shared linear map. Riis~\cite{riis}
-applied conditional parity hashing to a binary labeling of a source
-of Mat\'u\v{s} and Csirmaz, obtaining a normalized violation above
-$0.09738$. Mergen~\cite{mergen} extended this method to finite
-fields and combined it with the tight-part projection of~\cite{mc}.
-The example in~\cite{mergen} over $\mathbb F_5$ gives a value above $0.098128$.
-On the converse side, non-Shannon inequalities and the copy
-lemma~\cite{zy,dfz,cs,gr} give bounds on the same optimization
-problem. Chang~\cite{chang} improved the bound $3/19$ of~\cite{dfz}
-to $19/124$.
+The closest lower bounds exploit a parity relation among four
+observations. Riis~\cite{riis} applied a common linear hash to
+binary labels of a source of Mat\'u\v{s} and Csirmaz and conditioned
+on the outputs. This preserves the violation per sample while
+reducing the joint entropy, giving $M>0.09738$. Mergen~\cite{mergen}
+extended this method to finite fields and combined it with the
+tight-part projection of~\cite{mc}. Theorem~\ref{thm} improves the
+lower bound on $M$ from the $0.098128\ldots$ reported
+in~\cite{mergen} to $1/9=0.111111\ldots$.
 
-Our construction also uses a common linear map. We choose its
-dimension so that, given the difference of the two offsets, the map
-retains nearly all the remaining information about the offsets.
-We then use a second map to compress the difference itself. This
-second step lets us choose the size of the group in which we translate
-the parallelogram. The size matters because the translation contributes
-to the denominator of~\eqref{eq:m} but cancels from the numerator.
+Our starting point is the shift-invariant family in~\cite{mergen}.
+The four observations specify a parallelogram. Its relative
+positions determine the violation, but its absolute position also
+contributes to the joint entropy. We first condition on partial
+information about the relative positions. We then choose a smaller
+space in which to place the parallelogram. The key is to preserve
+the uncertainty of one diagonal in that space. Section~IV compares
+the two constructions on exactly the same input distribution.
 
 \section{The parallelogram construction}
-There is a useful additive identity behind the four-atom example.
-For bits $C,D$, let $A=C\wedge D$ and $B=C\vee D$.
-Then $A+B=C+D$ over the integers. In particular, any three
-variables determine the fourth. We retain this identity and allow
-the two sides of the parallelogram to have a general joint law.
-This gives the shift-invariant form studied in~\cite{mergen}.
+For bits $C,D$, the four-atom construction uses $A=C\wedge D$
+and $B=C\vee D$. Since sorting two bits preserves their sum,
+$A+B=C+D$ over the integers. We retain this identity and allow
+the two sides to have an arbitrary joint distribution.
 
 \begin{figure}[t]
 \centering
@@ -127,62 +134,80 @@ $(U,x,y)$ and conversely. Since $A+B=C+D$, we also have
 \[
  H(ABC)=H(ABD)=H(ABCD)=b+T.
 \]
-Expanding~\eqref{eq:v} in joint entropies now yields
+To see what contributes to $\V$, first expand~\eqref{eq:v} as
+\begin{align*}
+\V={}&H(A)+H(B)+H(ABC)+H(ABD)+H(CD)\\
+ &{}-H(AB)-H(AC)-H(AD)-H(BC)-H(BD).
+\end{align*}
+Each of the two sides occurs twice in the negative terms. The
+diagonal $CD$ enters positively, whereas $AB$ enters negatively.
+Substituting the displacement entropies gives
 \begin{align}
  \V &= 2T+H(x-y)-\cost(x,y),\label{eq:geom}\\
  \cost(x,y)&=2H(x)+2H(y)+H(x+y).\notag
 \end{align}
-In particular, since $T\ge H(x-y)$,
+Equivalently, $\V=H(x-y)-H(x+y)-2I(x;y)$. This identity
+explains both the attraction and the limitation of concentrating
+the sum. For instance, setting $y=-x$ makes the sum constant.
+In a group of odd order, $2x$ determines $x$, so the difference has
+entropy $H(x)$. Yet the dependence costs $2H(x)$, leaving
+$\V=-H(x)$. We need a spread of offsets around a constant sum.
+
+Our target suggests a useful simplification. The pair $(x,y)$
+determines $x-y$, so $T\ge H(x-y)$. Subtracting $b+T$ from
+nine times~\eqref{eq:geom} and using this inequality gives
 \begin{equation}\label{eq:suff}
  9\V-H(ABCD)\ge 26H(x-y)-9\cost(x,y)-b.
 \end{equation}
+The only slack in~\eqref{eq:suff} is $17(T-H(x-y))$.
+We therefore want the difference to reveal almost everything
+about the pair. At the same time, $b$ should be close to
+$H(x-y)$ so that translation costs as little as possible.
 
-Equation~\eqref{eq:geom} suggests choosing offsets whose sum is
-concentrated and whose difference is spread out. For example, taking
-$y=-x$ makes the sum constant. But in odd characteristic the
-difference $2x$ then has exactly the entropy of $x$, and
-\eqref{eq:geom} gives $\V=-H(x)$. We need enough uncertainty in
-the pair to keep the difference informative even after revealing
-some information about both sides.
-
-\section{From a source to a finite law}
-We start with a pair $(X,Y)$ in $\F^2$. Write
+\section{Compressing the offsets}
+We start from a pair $(X,Y)$ in $\F^2$. These are the input
+symbols for the two maps. The offsets $x,y$ in Fig.~\ref{fig:par}
+will be vectors obtained from a block of such pairs.
+Write
 \[
  W=X-Y,\quad S=X+Y,\quad L=H(W),\quad J=H(X,Y).
 \]
-Since $(W,X)$ determines $(X,Y)$ and conversely, $H(W,X)=J$.
-Define the rates $r$ and $d$ by
-\begin{align*}
- r&=H(X\mid W)=J-L,\\
- d&=L-r=2L-J,\qquad J=2r+d.
-\end{align*}
-We will use a source satisfying
-\begin{equation}\label{eq:test}
- d>0,\qquad \Delta:=5L+20J-9\cost(X,Y)>0.
-\end{equation}
+Define $v_0=2J+L-\cost(X,Y)$, the violation obtained by
+placing the source directly in $\F$. The joint entropy of this
+uncompressed construction is $\log 11+J$.
 
-The source criterion has a direct interpretation in the geometry
-of Fig.~\ref{fig:par}. Substituting the uncompressed offsets $X,Y$
-into~\eqref{eq:geom} gives the numerator
+Suppose first that we know $W$. To specify the pair we still
+need $X$, since $Y=X-W$. Its conditional entropy is
 \[
- v_0=H(W)-H(S)-2I(X;Y).
+ r=H(X\mid W)=J-L.
 \]
-Thus the advantage of the difference over the sum must pay for
-the dependence between the sides. The corresponding denominator
-is $\log 11+J$. Rewriting~\eqref{eq:test} as
-$\Delta=9v_0-2d>0$ suggests a specific objective for compression.
-We seek to preserve the numerator per sample while reducing the
-joint entropy per sample to about $2d$, with $d$ coming from
-the translation and $d$ from the two offsets together.
+We will reveal a linear hash of $X$ at rate $r$ and the same
+hash of $W$. If these outputs carry $2r$ nats per sample jointly,
+the remaining uncertainty in the pair is
+\[
+ d=J-2r=L-r=2L-J.
+\]
+Why should this remaining information be in the difference?
+Given $W$, a hash of $X$ at rate $r$ can retain all but a
+vanishing fraction of the information in $X$. Almost all of the uncertainty
+left after revealing both hashes should therefore be uncertainty
+about $W$. Since $r+d=L$, a second hash of $W$ at rate $d$
+can supply the missing information. This second map will also determine
+the size of the translation group. In this way we aim to spend
+$d$ nats on the offsets and $d$ on translation, while retaining
+at least $v_0$ nats of violation per sample on average.
 
-To see the role of these rates, imagine revealing $r$ nats per
-sample about each of $X$ and $W$. If the two disclosures carry
-$2r$ nats jointly, the remaining uncertainty in the pair is $d$
-nats per sample. We want the difference alone to account for
-essentially all of it. At the same time, each of $X,Y,S$ should
-lose at least $r$ nats per sample. Using the same map for both
-disclosures makes this possible. The following entropy estimate
-will let us impose both requirements with one choice of maps.
+\begin{proposition}\label{prop}
+Suppose $(X,Y)$ has a rational law on $\F^2$. If
+\begin{equation}\label{eq:test}
+ d>0,\qquad \Delta:=9v_0-2d=5L+20J-9\cost(X,Y)>0,
+\end{equation}
+then some finite rational law satisfies $9\V>H(ABCD)>0$.
+\end{proposition}
+
+We need an entropy estimate at the conditional entropy rate.
+It suffices that the information lost per sample tends to zero.
+We do not need to decode the entire block with vanishing error.
 
 \begin{lemma}\label{lem}
 Let $(F,Z)$ have finite support, with $Z$ a vector over $\F$.
@@ -193,6 +218,9 @@ If its output space has log-cardinality $a\ge nH(Z\mid F)$, then
  \E_Q H(F^n,QZ^n)\ge nH(F,Z)-O(\sqrt n).
 \]
 Each entropy in the average is evaluated with the map fixed.
+The loss is at most $\log 2+\sqrt n\,\sigma(Z\mid F)$,
+where $\sigma(Z\mid F)$ is the standard deviation of the
+conditional information $-\log p_{Z\mid F}(Z\mid F)$.
 \end{lemma}
 \begin{IEEEproof}
 We use the collision property of universal hashing~\cite{cw}.
@@ -208,84 +236,101 @@ $\E_Q p_Q=p+(q-p)e^{-a}$. Jensen's inequality gives
  &\le \log 2+\left|-\log(p/q)-nH(Z\mid F)\right|.
 \end{align*}
 The term inside the absolute value is a sum of independent centered
-conditional information densities. Its expected absolute value is
-at most $\sqrt{n}$ times the standard deviation of
-$-\log\Pr(Z\mid F)$, which is finite. Averaging the left side over
-the source gives the expected entropy loss.
+conditional information terms. Its expected absolute value is
+at most $\sqrt n\,\sigma(Z\mid F)$ by Cauchy--Schwarz.
+Averaging the left side over the source gives the expected entropy
+loss, since the two log masses contribute $-H(F^n,QZ^n)$
+and $H(F^n,Z^n)$ for fixed $Q$.
 \end{IEEEproof}
 
-\begin{IEEEproof}[Proof of Theorem~\ref{thm}]
-Assume first that~\eqref{eq:test} holds. Take $n$ independent copies
-and use boldface for the resulting blocks. Choose independent uniform
-linear maps $P,Q$ from $\F^n$ to spaces of dimensions
+\begin{IEEEproof}[Proof of Proposition~\ref{prop}]
+Take $n$ independent copies of $(X,Y)$, denoting the resulting
+blocks by bold letters. Choose independent uniform linear maps
+$P,Q$ from $\F^n$ to vector spaces over $\F$ of dimensions
 $\lceil nr/\log 11\rceil$ and $\lceil nd/\log 11\rceil$,
 respectively. Write $a=nr+O(1)$ and $b=nd+O(1)$ for the
-log-cardinalities of the two output spaces.
+logarithms of the two output space sizes.
 
-Apply Lemma~\ref{lem} first to $\mathbf X$ with side information
-$\mathbf W$ and map $P$, then to $\mathbf W$ with constant side
-information and the stacked map $(P,Q)$. This stacked map is
-uniform and $a+b\ge nL$. Averaging the sum of the two entropies
-gives a fixed pair of maps for which
-\begin{align}
- H(\mathbf W,P\mathbf X)&+H(P\mathbf W,Q\mathbf W)\notag\\
- &\ge n(J+L)-O(\sqrt n).\label{eq:two}
-\end{align}
-Let $R=(P\mathbf X,P\mathbf W)$ and $Z=(R,Q\mathbf W)$.
-Since $(P\mathbf W,Q\mathbf W)$ is determined by either $Z$
-or $\mathbf W$, data processing gives
-\[
- I(Z;\mathbf W)\ge H(P\mathbf W,Q\mathbf W).
-\]
-The pair $(Z,\mathbf W)$ carries exactly the information in
-$(\mathbf W,P\mathbf X)$. Combining this identity
-with~\eqref{eq:two} gives
-$H(Z)\ge nJ-O(\sqrt n)$. Since $H(R)\le 2a$ and
-$H(Q\mathbf W)\le b$, it follows that
+We will condition on $R=(P\mathbf X,P\mathbf W)$ and use
+$Q\mathbf X,Q\mathbf Y$ as the offsets. The main step is to
+show that $R$ and the compressed difference $Q\mathbf W$
+together retain all but $O(\sqrt n)$ nats of the input pair.
+
+Apply Lemma~\ref{lem} to $\mathbf X$ given $\mathbf W$ using
+$P$. Apply it again to $\mathbf W$ with constant side information
+using the stacked map $(P,Q)$. The stacked matrix is uniform
+because the two matrices are independent, and $a+b\ge nL$.
+Hence
+\begin{align*}
+ \E H(\mathbf W,P\mathbf X)&\ge nJ-O(\sqrt n),\\
+ \E H(P\mathbf W,Q\mathbf W)&\ge nL-O(\sqrt n).
+\end{align*}
+Both expectations use the same random pair of maps. By linearity
+of expectation, some fixed pair attains at least the mean of the
+sum, even though the two entropies share $P$. Fix such a pair.
+
+Put $Z=(R,Q\mathbf W)$. Both $Z$ and $\mathbf W$ determine
+$(P\mathbf W,Q\mathbf W)$, while $(Z,\mathbf W)$ and
+$(\mathbf W,P\mathbf X)$ determine one another. Hence
+\begin{align*}
+ H(Z)&=H(Z,\mathbf W)-H(\mathbf W)+I(Z;\mathbf W)\\
+ &\ge H(\mathbf W,P\mathbf X)-nL+H(P\mathbf W,Q\mathbf W)\\
+ &\ge nJ-O(\sqrt n).
+\end{align*}
+The first inequality uses data processing. Since $H(R)\le 2a$
+and $H(Q\mathbf W)\le b$, we obtain
 \begin{align}
  H(R)&\ge H(Z)-b\ge 2nr-O(\sqrt n),\label{eq:r}\\
  H(Q\mathbf W\mid R)&\ge H(Z)-2a\ge nd-O(\sqrt n).\label{eq:d}
 \end{align}
+Thus the difference fills the second output space up to a
+sublinear entropy loss.
 
-The connection to parity hashing~\cite{riis,mergen} can now
-be made explicit. If we applied $P$ to all four vertices of the
-uncompressed parallelogram, subtracting the image of the first
-vertex would leave $P\mathbf S,P\mathbf X,P\mathbf Y$. These
-are equivalent to $R$ because $P\mathbf Y=P\mathbf X-P\mathbf W$.
-We can therefore condition on the relative positions alone and
-defer the uniform translation until after applying $Q$.
+The same $P$ also controls the three negative contributions in
+$\cost$. Each of $\mathbf X,\mathbf Y,\mathbf S$ determines
+$R$ with the help of just one more output of $P$. Given
+$\mathbf X$ we supply $P\mathbf W$. Given $\mathbf Y$ the
+same extra value suffices since $P\mathbf X=P\mathbf Y+P\mathbf W$.
+Given $\mathbf S$ we supply $P\mathbf X$ and use
+$P\mathbf W=2P\mathbf X-P\mathbf S$. For each $V\in\{X,Y,S\}$,
+\begin{align}
+ H(Q\mathbf V\mid R)&=H(R,Q\mathbf V)-H(R)\notag\\
+ &\le nH(V)+a-H(R)\notag\\
+ &\le n(H(V)-r)+O(\sqrt n).\label{eq:cost}
+\end{align}
 
-The shared map allows us to recover $R$ from any of the three
-blocks $\mathbf X,\mathbf Y,\mathbf S$ and one additional output
-of $P$. For $\mathbf X$ or $\mathbf Y$ we supply $P\mathbf W$,
-using $P\mathbf X=P\mathbf Y+P\mathbf W$. For $\mathbf S$
-we supply $P\mathbf X$, using $P\mathbf W=2P\mathbf X-P\mathbf S$.
-Hence for each $V\in\{X,Y,S\}$,
+For each $\rho$ with $\Pr(R=\rho)>0$, take $(x,y)$ to have
+the law of $(Q\mathbf X,Q\mathbf Y)$ given $R=\rho$. Translate
+by an independent uniform element of the output space of $Q$.
+Write $D_\rho$ for $9\V-H(ABCD)$ under this law.
+By linearity, the two diagonal displacements on each event
+are $Q\mathbf W$ and $Q\mathbf S$. Averaging~\eqref{eq:suff}
+thus replaces each displacement entropy by its conditional
+entropy given $R$. Use $H(Q\mathbf W\mid R)=H(Z)-H(R)$
+and the first inequality in~\eqref{eq:cost} to get
 \begin{align*}
- H(Q\mathbf V\mid R)&=H(R,Q\mathbf V)-H(R)\\
- &\le nH(V)+a-H(R)\\
- &\le n(H(V)-r)+O(\sqrt n).
+ &\sum_\rho \Pr(R=\rho)D_\rho\\
+ &\quad\ge 26H(Z)+19H(R)-9(n\cost(X,Y)+5a)-b\\
+ &\quad\ge 45H(Z)-9n\cost(X,Y)-45a-20b\\
+ &\quad\ge n\Delta-45\epsilon_n-65\log 11,
 \end{align*}
+where $\epsilon_n=2\log 2+\sqrt n\,(\sigma(X\mid W)+\sigma(W))$
+and $\sigma(W)$ uses constant side information. We used
+$H(R)\ge H(Z)-b$, the bound $H(Z)\ge nJ-\epsilon_n$ from
+the two applications of Lemma~\ref{lem}, and the identity
+$45J-45r-20d=5L+20J$.
+The last term allows for rounding each dimension up by less
+than one. For sufficiently large finite $n$, the average is
+positive. We averaged the signed gap before taking any ratio,
+so a single value $\rho$ of positive probability satisfies
+$D_\rho>0$. Fix it. The resulting law has $H(ABCD)\ge b>0$.
+Products, conditioning on a positive-probability event and uniform
+translation all preserve rationality.
+\end{IEEEproof}
 
-For each value of $R$ of positive probability, take $(x,y)$
-to have the conditional law of $(Q\mathbf X,Q\mathbf Y)$ at
-that value. Use the output space of $Q$ as $G$. By linearity,
-the two diagonal displacements are the corresponding conditional
-versions of $Q\mathbf W$ and $Q\mathbf S$. Thus averaging the
-right side of~\eqref{eq:suff} over $R$ gives at least
-\begin{align*}
- &26nd-9n\big(\cost(X,Y)-5r\big)-nd-O(\sqrt n)\\
- &\qquad = n\big(25d+45r-9\cost(X,Y)\big)-O(\sqrt n)\\
- &\qquad = n\Delta-O(\sqrt n).
-\end{align*}
-For some sufficiently large finite $n$ this is positive. Fix a
-value of $R$ for which the right side of~\eqref{eq:suff} is
-positive and perform the independent uniform translation.
-The joint entropy is at least $b>0$. Conditioning and translation
-preserve rationality whenever the input probabilities are rational.
-
-It remains to give a source satisfying~\eqref{eq:test}. Use the
-following table of weights, divided by $N=1387$:
+\section{An explicit source and a comparison}
+\begin{IEEEproof}[Proof of Theorem~\ref{thm}]
+Use the following weights divided by $N=1387$:
 \[
 \begin{array}{c|rrrrr}
  X\backslash Y&0&1&2&3&4\\ \hline
@@ -296,52 +341,136 @@ following table of weights, divided by $N=1387$:
  4&4&15&8&1&0
 \end{array}
 \]
-The largest weights lie near the antidiagonal $X+Y=4$.
-Along that line the sum is fixed while the difference takes
-five distinct values. The neighboring diagonals spread the mass
-over more pairs, reducing the dependence penalty in $v_0$.
-The field size keeps all integer sums distinct modulo 11, and
-likewise for the differences. In increasing order of the integer
-values, the nonzero marginal weights are
+The field $\F$ keeps all nine possible integer sums distinct,
+and likewise for differences. The nonzero marginal weights
+in increasing order of the integer values are
 \begin{align*}
  X,Y&:\ (28,315,701,315,28),\\
  S&:\ (2,43,334,629,334,43,2),\\
  W&:\ (4,30,136,306,435,306,136,30,4).
 \end{align*}
-They give $d\approx 1.10064$ and $\Delta\approx 0.00046528$.
-To verify the signs exactly, for any observation $V$ define
-$K_V=\prod_{v:m_v>0}m_v^{m_v}$, where $m_v$ is the total
-weight at $v$. Then $H(V)=\log N-N^{-1}\log K_V$.
-Direct integer multiplication yields
+For any observation $V$ let $m_v$ be the total weight at $v$
+and $K_V=\prod_{v:m_v>0}m_v^{m_v}$. The identity
+$H(V)=\log N-N^{-1}\log K_V$ turns both tests in
+\eqref{eq:test} into integer comparisons. Direct multiplication gives
 \begin{align*}
  K_W^2 &< N^N K_{(X,Y)},\\
  (N^N)^{20}K_W^5 K_{(X,Y)}^{20} &< K_X^{18}K_Y^{18}K_S^9 .
 \end{align*}
-Taking logarithms gives precisely~\eqref{eq:test}.
+Taking logarithms proves $d>0$ and $\Delta>0$, respectively.
+Proposition~\ref{prop} completes the proof.
 \end{IEEEproof}
 
-The Lean~4 formalization checks both integer comparisons and
-the existence of a single finite rational law. The theorem
-\texttt{IX.ninth} in \texttt{Ninth.lean} uses integer weights and
-four natural-number labels per outcome. The formal proof takes
-block lengths that are powers of two, using independent doubling
-to control the fluctuations in Lemma~\ref{lem}. The source is
-available at
+The table concentrates mass near $X+Y=4$. Along this line the
+difference takes five distinct values. Spreading some of the mass
+onto neighboring lines reduces the dependence penalty $2I(X;Y)$.
+Exchanging $X,Y$ or replacing them by $(4-X,4-Y)$ preserves
+the objective $\Delta$. We restrict the search to tables with
+these symmetries without assuming that an optimizer must have them.
+
+One can reproduce the table by seeking a stationary point of
+$\Delta$ after excluding $(0,0)$ and $(4,4)$, the only pairs
+that realize the two extreme sums. Let $p_{ij}$ denote the mass at $(i,j)$
+and $p_X,p_Y,p_S,p_W$ the induced marginals. Differentiating
+$\Delta$ subject to $\sum p_{ij}=1$ and using
+$(t\log t)'=1+\log t$ gives the following fixed-point update:
+\[
+ p_{ij}^{\rm new}\ \propto\
+ \frac{[p_X(i)p_Y(j)]^{9/10}\,p_S(i+j)^{9/20}}
+      {p_W(i-j)^{1/4}} .
+\]
+Start on the 23 cells with weights proportional to
+\[
+ \exp\!\left(-\tfrac12[(i-2)^2+(j-2)^2]
+              -\tfrac3{10}(i+j-4)^2\right).
+\]
+Update all cells simultaneously and normalize after each step.
+After 170 steps, rounding $1387p_{ij}$ to the nearest integer
+gives the displayed table. Neither convergence nor optimality
+of this iteration is needed for the proof.
+
+\begin{table}[t]
+\centering
+\caption{Entropy accounting for the same 23-point source.
+All entries are in nats per sample and rounded for display.}
+\label{tab:rates}
+\begin{tabular}{lr}
+\hline
+Quantity & Value\\ \hline
+$H(X)=H(Y)$ & 1.175755\\
+$H(S)$ & 1.278563\\
+$L=H(W)$ & 1.685501\\
+$J=H(X,Y)$ & 2.270360\\
+$r=J-L$ & 0.584859\\
+$d=L-r$ & 1.100642\\
+$v_0=L-H(S)-2I(X;Y)$ & 0.244639\\ \hline
+Direct parity subtraction, $\log 11+J-3r$ & 2.913679\\
+Two-map target, $2d$ & 2.201285\\
+Margin, $9v_0-2d$ & 0.000465\\ \hline
+\end{tabular}
+\end{table}
+
+To isolate the effect of the second map, consider applying
+conditional parity hashing~\cite{riis,mergen} directly to the four
+vertices over $\F$, using each vertex as its own label. In the limiting entropy vector, the one-map transformation
+subtracts $t\min\{|E|,3\}$ from the entropy of each nonempty
+set $E$ of vertices. The six pair tests allow $t$ up to the
+least conditional entropy of a missing vertex given a pair.
+Substituting in~\eqref{eq:v}, every mutual information there
+is unchanged, while the joint entropy decreases by $3t$. Every triple already
+determines the fourth vertex, so removing individual conditional
+entropies given the other three yields no further reduction.
+
+Here a pair with displacement $V$ has entropy $\log 11+H(V)$,
+whereas adding either missing vertex gives $\log 11+J$.
+Thus the limiting rate for these labels is
+\[
+ t=J-\max\{H(X),H(Y),H(S),H(W)\}=J-L=r,
+\]
+as Table~\ref{tab:rates} shows. The resulting ratio for this
+input is $v_0/(\log 11+J-3r)\approx 0.08396$.
+
+The first map in our proof has a related interpretation.
+Applying $P$ to all four vertices and subtracting the image of
+the first leaves $P\mathbf S,P\mathbf X,P\mathbf Y$, equivalent
+to $R$. We condition only on these relative positions. By
+\eqref{eq:r}, the remaining offset entropy is at most
+$nd+O(\sqrt n)$, and by~\eqref{eq:d} the compressed difference
+alone has entropy at least $nd-O(\sqrt n)$ on average over $R$.
+For direct subtraction the joint entropy per sample is
+$\log 11+J-3r=(\log 11-r)+d$. The two-map construction
+keeps the $d$ nats of relative position and replaces the first
+term by $d$ nats of uniform translation. The saving is
+\[
+ (\log 11+J-3r)-2d=\log 11-L.
+\]
+It is exactly the gap between the entropy of a uniform field
+element and that of the input difference. This comparison concerns
+direct application to the specified source and labels. It does
+not bound what other sources or preprocessing could achieve.
+
+\section{Formal verification}
+In Lean~4, \texttt{IX.finiteSource} proves Proposition~\ref{prop}
+by doubling independent blocks, selecting a conditioning event
+and constructing a finite law with integer weights.
+\texttt{IX.ninth} checks the integer comparisons and applies
+the proposition. The lemma \texttt{ShannonAudit.bridge} shows
+that the weighted entropy equals the sum of $-p\log p$ over
+distinct outputs, even with repeated labels and zero weights.
+Then \texttt{ShannonAudit.strict} proves $1/9<M$ with the
+supremum defined as in~\eqref{eq:m}. The proof and kernel
+replay instructions are at
 \url{https://github.com/bshan02/ingleton-one-ninth}.
 
-\newpage
-\section*{Disclosure of AI Use}
-Four OpenAI GPT-6.3 Astra agents (\texttt{gpt-6.3-astra}) worked
-in parallel under Danus~\cite{danus}. They explored constructions,
-recorded intermediate claims and proofs in a persistent shared fact
-graph, and reviewed one another's arguments. This work informed
-the common linear hashing argument in Section~III.
-OpenAI Codex (GPT-6.3 Astra) developed the finite source in Section~III,
-wrote the Lean~4 formalization and computational checks, and
-drafted and revised the manuscript, including Fig.~\ref{fig:par}
-and the literature review. The Lean kernel checked the formal
-proof of Theorem~\ref{thm}, including the two integer comparisons
-and the finite realization.
+\section*{Acknowledgments}
+Four OpenAI GPT-6.3 Astra agents worked in parallel under
+Danus~\cite{danus}, exploring constructions, sharing intermediate
+proofs through a persistent fact graph, and reviewing one another's
+arguments. This work informed the hashing argument in Section~III.
+OpenAI Codex (GPT-6.3 Astra) developed the finite source, wrote
+the Lean formalization and computational checks, and drafted and
+revised the abstract and Sections~I--V, including the literature
+review, Fig.~\ref{fig:par}, the proofs and Table~\ref{tab:rates}.
 
 \begin{thebibliography}{99}
 \bibitem{ingleton}
@@ -382,8 +511,8 @@ S.~Riis, “An almost-entropic Ingleton score below $-0.09738$:
 Conditional hashing of a binary parity structure,” Zenodo, Oct. 2026,
 \href{https://doi.org/10.5281/zenodo.23662511}{doi: 10.5281/zenodo.23662511}.
 \bibitem{mergen}
-G.~Mergen, \href{https://www.gokhanmergen.com/agentic-information-theory/papers/ingleton-score-four-variable.html}{“Finite-field conditional parity hashing and improved
-bounds on the four-variable Ingleton score,”} \emph{Agentic Information
+G.~Mergen, “Finite-field conditional parity hashing and improved
+bounds on the four-variable Ingleton score,” \emph{Agentic Information
 Theory}, preprint, Dec. 2026.
 \bibitem{zy}
 Z.~Zhang and R.~W. Yeung, “On characterization of entropy function
