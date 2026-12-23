@@ -33,19 +33,85 @@ using a finite distribution with rational probabilities.
 \end{abstract}
 
 \section{Introduction}
-Ingleton's inequality constrains the ranks of sums of four vector
-subspaces~\cite{ingleton}. It therefore holds for the entropies of
-four linear images of a uniform vector over a finite field. General
-random variables can violate it. How large can the violation be
-relative to the information carried by the four variables together?
+In a linear network code, each edge carries linear combinations
+of the source symbols. If the sources are independent and uniform
+over a finite field, the joint entropy of any collection of edges
+is determined by the rank of a matrix. This gives a way to study
+the limits of linear coding. Any inequality that holds for such
+ranks constrains the information that the edges can carry together.
 
-For finite random variables define
+Ingleton introduced one such inequality in 1971 while studying
+which matroids can be represented by vectors over a
+field~\cite{ingleton}. In a vector representation, the rank of
+a set is the dimension of its span. Ingleton found a necessary
+condition for representability that relates the dimensions of
+sums of four subspaces. In information-theoretic terms, it says
+that four linear observations $A,B,C,D$ of a common uniform
+vector over a finite field satisfy
+\begin{equation*}
+ I(A;B)\le I(A;B\mid C)+I(A;B\mid D)+I(C;D).
+\end{equation*}
+We use $AB$ to denote the tuple $(A,B)$. The same convention
+applies to longer tuples. All logarithms are natural.
+
+To see why the inequality holds, let $U$ be uniform on
+$\mathbb F_q^m$ and write $A=M_AU$, with analogous notation
+for $B,C,D$. Write $V_A$ for the row space of $M_A$.
+Every output in the image of $M_A$ has the same number of
+preimages, since each fiber is a translate of the kernel.
+Thus $A$ is uniform on $q^{\dim V_A}$ values. Stacking the
+matrices for $A$ and $B$ gives
+\[
+ H(A)=\dim V_A\log q,\qquad
+ H(AB)=\dim(V_A+V_B)\log q.
+\]
+The dimension formula for a sum of subspaces now yields
+\[
+ I(A;B)=\dim(V_A\cap V_B)\log q.
+\]
+
+The intersection has a concrete interpretation. Let $Z$ be
+the vector obtained by applying a basis of $V_A\cap V_B$ to
+$U$. Each basis row is a linear combination of the rows of
+$M_A$ and also of the rows of $M_B$. Thus either observation
+alone determines $Z$, and $H(Z)=I(A;B)$. In other words, all
+the mutual information can be recovered as a common random
+variable~\cite{hammer,linear}.
+
+Conditioning on $C$ leaves $H(Z\mid C)$ nats of information
+that $A$ and $B$ still share. By data processing,
+\[
+ I(A;B\mid C)\ge I(Z;Z\mid C)=H(Z\mid C),
+\]
+and the same holds with $D$ in place of $C$. To finish, observe
+that whatever $C$ tells us about $Z$ is bounded by what it tells
+us about the pair $(D,Z)$. Hence
+\begin{align*}
+ H(Z)&=H(Z\mid C)+I(Z;C)\\
+ &\le H(Z\mid C)+I(D;C)+I(Z;C\mid D)\\
+ &\le H(Z\mid C)+I(C;D)+H(Z\mid D).
+\end{align*}
+Combining these inequalities proves Ingleton's inequality.
+
+General random variables need not satisfy it. Let $C,D$ be
+independent fair bits and take $A=C\wedge D$ and $B=C\vee D$,
+their logical AND and OR. Given $C=0$, $A$ is constant.
+Given $C=1$, $B$ is constant. Thus $I(A;B\mid C)=0$,
+and by symmetry $I(A;B\mid D)=0$. Independence gives
+$I(C;D)=0$, so the entire right-hand side vanishes. Yet $A$
+and $B$ are dependent. Each of $A=1$ and $B=0$ has probability
+$1/4$, but they cannot occur together. Hence $I(A;B)>0$.
+Here the pairs $(0,0),(0,1),(1,1)$ all occur, so any function
+of $A$ that is also a function of $B$ must be constant. This is
+precisely where the common-information argument breaks down.
+
+How large can the violation be relative to the total information
+in the four variables? For finite random variables define
 \begin{align}
 \V & = I(A;B)-I(A;B\mid C)-I(A;B\mid D) \notag\\
     &\hspace{1.45em}{}-I(C;D),\label{eq:v}\\
 M & = \sup_{H(ABCD)>0}\frac{\V}{H(ABCD)}. \label{eq:m}
 \end{align}
-We write juxtaposition for a tuple and use natural logarithms.
 We take violations to be positive, following Boston and Nan~\cite{bn}.
 The score in~\cite{dfz} has the opposite sign. The same supremum
 results if one allows limits of scaled entropy vectors, since the
@@ -56,9 +122,10 @@ There exist finite $A,B,C,D$ with rational joint probabilities such
 that $9\V>H(ABCD)>0$. In particular, $M>1/9$.
 \end{theorem}
 
-The four-atom construction that motivated the conjecture of
-Dougherty, Freiling, and Zeger~\cite{dfz} gives a normalized
-violation of about $0.089373$. Mat\'u\v{s} and Csirmaz~\cite{mc}
+By changing the probabilities of the four outcomes in the
+AND/OR example, one obtains a normalized violation of about
+$0.089373$. Dougherty, Freiling, and Zeger~\cite{dfz} conjectured
+that the four-atom construction was optimal. Mat\'u\v{s} and Csirmaz~\cite{mc}
 disproved the conjecture, reaching approximately $0.09243$.
 Boston and Nan~\cite{bn} obtained $0.0925000777$. Other approaches
 include finite groups~\cite{mao}, numerical optimization of
@@ -88,8 +155,8 @@ the uncertainty of one diagonal in that space. Section~IV compares
 the two constructions on exactly the same input distribution.
 
 \section{The parallelogram construction}
-For bits $C,D$, the four-atom construction uses $A=C\wedge D$
-and $B=C\vee D$. Since sorting two bits preserves their sum,
+The AND/OR example in Section~I has a useful geometric feature.
+The pair $(A,B)$ is obtained by sorting the bits $(C,D)$, so
 $A+B=C+D$ over the integers. We retain this identity and allow
 the two sides to have an arbitrary joint distribution.
 
@@ -473,11 +540,21 @@ the Lean formalization and computational checks, and drafted and
 revised the abstract and Sections~I--V, including the literature
 review, Fig.~\ref{fig:par}, the proofs and Table~\ref{tab:rates}.
 
+\IEEEtriggeratref{8}
 \begin{thebibliography}{99}
 \bibitem{ingleton}
 A.~W. Ingleton, “Representation of matroids,” in \emph{Combinatorial
 Mathematics and its Applications}, D.~J.~A. Welsh, Ed.
 London, U.K., Academic Press, 1971, pp.~149--167.
+\bibitem{hammer}
+D.~Hammer, A.~Romashchenko, A.~Shen, and N.~Vereshchagin,
+“Inequalities for Shannon entropy and Kolmogorov complexity,”
+\emph{J. Comput. Syst. Sci.}, vol.~60, no.~2, pp.~442--464, 2000,
+\href{https://doi.org/10.1006/jcss.1999.1677}{doi: 10.1006/jcss.1999.1677}.
+\bibitem{linear}
+R.~Dougherty, C.~Freiling, and K.~Zeger, “Linear rank inequalities
+on five or more variables,” 2009,
+\href{https://arxiv.org/abs/0910.0284}{arXiv:0910.0284}.
 \bibitem{bn}
 N.~Boston and T.-T. Nan, “Violations of the Ingleton inequality and
 revising the four-atom conjecture,” \emph{Kybernetika}, vol.~56,
