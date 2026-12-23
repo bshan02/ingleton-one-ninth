@@ -19,9 +19,13 @@ Pasadena, CA 91125, USA\\
 \begin{abstract}
 We prove that four finite random variables with rational probabilities
 can violate the Ingleton inequality by more than one ninth of their
-joint entropy. The variables are the vertices of a randomly translated
-parallelogram. Translation cancels from the violation but increases
-the joint entropy. We reduce this cost using two linear maps on
+joint entropy. The first variable is a uniformly random point in a
+finite vector space. Independently of this point, we draw a pair
+of random offsets. Adding the first offset, the second offset, or
+their sum to the starting point gives the other three variables.
+Together the four points form a parallelogram. The starting
+point contributes to the joint entropy but cancels from the
+violation. We reduce this cost using two linear maps on
 independent copies of a pair of offsets. The first map supplies the
 information on which we condition. The second maps the offsets into
 a smaller space while retaining nearly all the remaining entropy of
@@ -71,11 +75,11 @@ The closest lower bounds exploit a parity relation among four
 observations. Riis~\cite{riis} applied a common linear hash to
 binary labels of a source of Mat\'u\v{s} and Csirmaz and conditioned
 on the outputs. This preserves the violation per sample while
-reducing the joint entropy, giving $M>0.09738$. Mergen~\cite{mergen}
-extended this method to finite fields and combined it with the
-tight-part projection of~\cite{mc}. Theorem~\ref{thm} improves the
-lower bound on $M$ from the $0.098128\ldots$ reported
-in~\cite{mergen} to $1/9=0.111111\ldots$.
+reducing the joint entropy, giving $M>0.09738$. An archived preview
+by Mergen~\cite{mergen} describes a finite-field extension combined
+with the tight-part projection of~\cite{mc} and reports a lower
+bound of $0.098128\ldots$. Theorem~\ref{thm} gives the larger
+bound $1/9=0.111111\ldots$ independently of that claim.
 
 Our starting point is the shift-invariant family in~\cite{mergen}.
 The four observations specify a parallelogram. Its relative
@@ -513,7 +517,7 @@ Conditional hashing of a binary parity structure,” Zenodo, Oct. 2026,
 \bibitem{mergen}
 G.~Mergen, “Finite-field conditional parity hashing and improved
 bounds on the four-variable Ingleton score,” \emph{Agentic Information
-Theory}, preprint, Dec. 2026.
+Theory}, Dec. 15, 2026, \href{https://raw.githubusercontent.com/gokhanmergen/gokhanmergen.github.io/038961f5ea0b41cd9b2d656bc1089017f52cd931/agentic-information-theory/papers/ingleton-score-four-variable.pdf}{archived preview, pp.~1--4}.
 \bibitem{zy}
 Z.~Zhang and R.~W. Yeung, “On characterization of entropy function
 via information inequalities,” \emph{IEEE Trans. Inf. Theory},
