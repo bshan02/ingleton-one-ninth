@@ -1,6 +1,6 @@
 # A Normalized Ingleton Violation Above One Ninth
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean theorem](Ninth.lean)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Finite witness theorem](Ninth.lean) · [Supremum theorem](ShannonAudit.lean)
 
 The theorem `IX.ninth` proves that there are four finite random variables
 with rational probabilities and positive joint entropy satisfying
@@ -19,15 +19,28 @@ The proof is existential.
 With [Elan](https://github.com/leanprover/elan) installed, run from the repository root:
 
 ```sh
-lake update
 lake exe cache get
 lake env sh check.sh
 ```
 
-Lean and Mathlib are pinned to 4.12.0. The script rebuilds all six modules
-in a temporary directory and checks the axiom reports for `IX.chooseMaps`,
-`IX.finiteSource` and `IX.ninth`. The expected dependencies are
-`propext`, `Classical.choice` and `Quot.sound`.
+The manifest pins the dependencies for Lean and Mathlib 4.12.0.
+If macOS cannot launch the native cache binary, run
+`lake build Cache.Main` followed by
+`lake env lean --run .lake/packages/mathlib/Cache/Main.lean get`
+instead of `lake exe cache get`.
+
+The [verification workflow](.github/workflows/verify.yml) runs on pushes
+and pull requests. The script compiles all seven proof modules from source
+in a temporary directory. It checks five axiom reports for exactly
+`propext`, `Classical.choice` and `Quot.sound`. It then replays the safe,
+nonpartial declarations in a fresh Lean kernel environment with only
+the required library imports.
+
+The supplementary theorem `ShannonAudit.strict` states the strict bound
+for the supremum over finite probability spaces with real probabilities.
+`ShannonAudit.bridge` checks that grouping outcomes and summing
+$-p\log p$ gives exactly the project's integer-weight entropy.
+Zero weights and repeated labels are allowed.
 
 ## Proof guide
 
@@ -39,6 +52,8 @@ in a temporary directory and checks the axiom reports for `IX.chooseMaps`,
 | [Loss.lean](Loss.lean) | Entropy loss under random linear maps and simultaneous selection |
 | [Reduce.lean](Reduce.lean) | Independent blocks and the sufficient criterion for a finite source |
 | [Ninth.lean](Ninth.lean) | The table, two exact integer comparisons and the final theorem |
+| [ShannonAudit.lean](ShannonAudit.lean) | Normalized probabilities, marginal entropy and the supremum |
+| [Recheck.lean](Recheck.lean) | Kernel replay of the seven modules |
 
 ## Build the paper
 

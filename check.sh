@@ -9,14 +9,12 @@ out=$(mktemp -d)
 trap 'rm -f "$out"/*.olean "$out"/report; rmdir "$out"' EXIT
 lean --version
 export LEAN_PATH="$out:$LEAN_PATH"
-for module in Ingleton Uniform Realize Loss Reduce Ninth; do
+for module in Ingleton Uniform Realize Loss Reduce Ninth ShannonAudit; do
   echo "Checking $module"
-  lean -o "$out/$module.olean" "$module.lean" >> "$out/report" || { cat "$out/report"; exit 1; }
+  lean -t0 -o "$out/$module.olean" "$module.lean" >> "$out/report" || { cat "$out/report"; exit 1; }
 done
 cat "$out/report"
-test "$(grep -c 'depends on axioms:' "$out/report")" = 3
-grep -Fq "'IX.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/report"
-if grep 'depends on axioms:' "$out/report" | grep -Fv '[propext, Classical.choice, Quot.sound]'; then
-  echo "Unexpected axiom report" >&2
-  exit 1
-fi
+for theorem in IX.chooseMaps IX.finiteSource IX.ninth ShannonAudit.bridge ShannonAudit.strict; do
+  grep -Fxq "'$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/report"
+done
+lean --run Recheck.lean "$out"

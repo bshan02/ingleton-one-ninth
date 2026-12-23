@@ -1,6 +1,6 @@
 name = "Ingleton"
 version = "0.1.0"
-defaultTargets = ["Ninth"]
+defaultTargets = ["ShannonAudit"]
 
 [[lean_lib]]
 name = "Ingleton"
@@ -24,3 +24,6 @@ name = "Reduce"
 
 [[lean_lib]]
 name = "Ninth"
+
+[[lean_lib]]
+name = "ShannonAudit"
