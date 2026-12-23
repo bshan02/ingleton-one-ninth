@@ -52,7 +52,10 @@ $A,B,C,D$ of a common uniform vector over a finite field satisfy
 We use $AB$ to denote the tuple $(A,B)$. The same convention
 applies to longer tuples. All logarithms are natural.
 
-To see why the inequality holds, let $U$ be uniform on
+To see why the inequality holds, we use the common-information
+criterion proved by Hammer, Romashchenko, Shen, and Vereshchagin
+in 2000~\cite[Thm.~9]{hammer}. We follow the argument of
+Dougherty, Freiling, and Zeger~\cite{linear}. Let $U$ be uniform on
 $\mathbb F_q^m$ and write $A=M_AU$, with analogous notation
 for $B,C,D$. Write $V_A$ for the row space of $M_A$.
 Every output in the image of $M_A$ has the same number of
@@ -74,7 +77,7 @@ $U$. Each basis row is a linear combination of the rows of
 $M_A$ and also of the rows of $M_B$. Thus either observation
 alone determines $Z$, and $H(Z)=I(A;B)$. In other words, all
 the mutual information can be recovered as a common random
-variable~\cite{hammer,linear}.
+variable.
 
 Conditioning on $C$ leaves $H(Z\mid C)$ nats of information
 that $A$ and $B$ still share. By data processing,
@@ -91,7 +94,10 @@ us about the pair $(D,Z)$. Hence
 \end{align*}
 Combining these inequalities proves Ingleton's inequality.
 
-General random variables need not satisfy it. Let $C,D$ be
+In 1997, Hammer et al.~\cite{hammer97} showed that general
+random variables can violate Ingleton's inequality. We present
+the fair-bit example from their 2000 paper~\cite[Thm.~4]{hammer}
+with the bits relabeled. Let $C,D$ be
 independent fair bits and take $A=C\wedge D$ and $B=C\vee D$,
 their logical AND and OR. Given $C=0$, $A$ is constant.
 Given $C=1$, $B$ is constant. Thus $I(A;B\mid C)=0$,
@@ -538,7 +544,7 @@ the Lean formalization and computational checks, and drafted and
 revised the abstract and Sections~I--V, including the literature
 review, Fig.~\ref{fig:par}, the proofs and Table~\ref{tab:rates}.
 
-\IEEEtriggeratref{8}
+\IEEEtriggeratref{7}
 \begin{thebibliography}{99}
 \bibitem{ingleton}
 A.~W. Ingleton, “Representation of matroids,” in \emph{Combinatorial
@@ -553,6 +559,12 @@ D.~Hammer, A.~Romashchenko, A.~Shen, and N.~Vereshchagin,
 R.~Dougherty, C.~Freiling, and K.~Zeger, “Linear rank inequalities
 on five or more variables,” 2009,
 \href{https://arxiv.org/abs/0910.0284}{arXiv:0910.0284}.
+\bibitem{hammer97}
+D.~Hammer, A.~E.~Romashchenko, A.~Shen, and N.~K.~Vereshchagin,
+“Inequalities for Shannon entropies and Kolmogorov complexities,”
+in \emph{Proc. 12th Annu. IEEE Conf. Computational Complexity},
+Ulm, Germany, 1997, pp.~13--23,
+\href{https://doi.org/10.1109/CCC.1997.612296}{doi: 10.1109/CCC.1997.612296}.
 \bibitem{bn}
 N.~Boston and T.-T. Nan, “Violations of the Ingleton inequality and
 revising the four-atom conjecture,” \emph{Kybernetika}, vol.~56,
